@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Memories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b0b0f;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        /* --- LAYAR LOADING AWAL --- */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0b0b0f;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: opacity 1s ease;
+        }
+
+        .heart {
+            font-size: 50px;
+            color: #ff4b72;
+            animation: pulse 1.2s infinite;
+            margin-bottom: 20px;
+        }
+
+        .loading-text {
+            font-size: 14px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #ff4b72;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            width: 150px;
+            height: 2px;
+            background-color: #222;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-line {
+            width: 0%;
+            height: 100%;
+            background-color: #ff4b72;
+            position: absolute;
+            animation: load 3.5s forwards ease-in-out;
+        }
+
+        /* --- KONTEN UTAMA (MEMORIES) --- */
+        #main-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            overflow: hidden;
+        }
+
+        /* Teks Romantis di Background */
+        .bg-text {
+            position: absolute;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.15);
+            white-space: nowrap;
+            pointer-events: none;
+            text-transform: lowercase;
+            animation: floatUp 25s linear infinite;
+        }
+
+        /* Foto-foto Menumpuk */
+        .memory-card {
+            position: absolute;
+            width: 140px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+            animation: floatUp 20s linear infinite;
+        }
+
+        .memory-card img {
+            width: 100%;
+            display: block;
+        }
+
+        /* --- ANIMASI --- */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes load {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh);
+            }
+            100% {
+                transform: translateY(-110vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loading-screen">
+        <div class="heart">❤️</div>
+        <div class="loading-text">Loading Memories</div>
+        <div class="progress-bar">
+            <div class="progress-line"></div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        </div>
+
+    <script>
+        // Data Teks Romantis untuk Background
+        const quotes = [
+            "you mean everything", "only you", "always with you", "stay with me",
+            "my safe place", "forever", "i love you", "always on my mind",
+            "you are enough", "thinking of you", "my favorite person", "i miss you"
+        ];
+
+        // Ganti URL gambar di bawah ini dengan foto kamu sendiri
+        const images = [
+            "https://picsum.photos/300/400?random=1",
+            "https://picsum.photos/300/300?random=2",
+            "https://picsum.photos/300/400?random=3",
+            "https://picsum.photos/300/350?random=4",
+            "https://picsum.photos/300/400?random=5"
+        ];
+
+        const container = document.getElementById('main-content');
+
+        // Fungsi membuat teks mengalir acak
+        function createBgText() {
+            for (let i = 0; i < 40; i++) {
+                const textEl = document.createElement('div');
+                textEl.classList.add('bg-text');
+                textEl.innerText = quotes[Math.floor(Math.random() * quotes.length)];
+                
+                // Variasi posisi & animasi agar terlihat alami
+                textEl.style.left = Math.random() * 90 + '%';
+                textEl.style.fontSize = (Math.random() * 14 + 14) + 'px';
+                textEl.style.animationDelay = (Math.random() * -25) + 's';
+                textEl.style.animationDuration = (Math.random() * 10 + 20) + 's';
+                
+                container.appendChild(textEl);
+            }
+        }
+
+        // Fungsi membuat tumpukan kartu foto mengalir acak
+        function createPhotoCards() {
+            // Kita ulangi gambarnya agar tumpukannya terlihat banyak dan terus-menerus
+            for (let i = 0; i < 15; i++) {
+                const card = document.createElement('div');
+                card.classList.add('memory-card');
+                
+                const img = document.createElement('img');
+                img.src = images[i % images.length];
+                
+                card.appendChild(img);
+
+                // Variasi posisi, ukuran, rotasi, dan kecepatan gerak foto
+                card.style.left = Math.random() * 80 + '%';
+                card.style.width = (Math.random() * 40 + 120) + 'px'; 
+                card.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+                card.style.animationDelay = (Math.random() * -20) + 's';
+                card.style.animationDuration = (Math.random() * 8 + 15) + 's';
+                
+                container.appendChild(card);
+            }
+        }
+
+        // Jalankan pembuatan elemen
+        createBgText();
+        createPhotoCards();
+
+        // Simulasi transisi dari Loading Screen ke Konten Utama setelah 3.5 detik
+        setTimeout(() => {
+            const loadingScreen = document.getElementById('loading-screen');
+            loadingScreen.style.opacity = '0';
+            container.style.opacity = '1';
+            
+            // Hapus layar loading dari DOM setelah animasi selesai
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+            }, 1000);
+        }, 3500);
+    </script>
+</body>
+</html>
